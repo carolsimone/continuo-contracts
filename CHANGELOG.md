@@ -5,6 +5,29 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+**TL;DR**
+
+- New: a node can ask for the memory and the CPU of its Jobs. A dbt node writes `memory` and `cpu`
+  under its `meta`, a Python contract as `continuo` properties.
+- Upgrade: a dbt project that already writes `memory` or `cpu` under `meta` for another tool must
+  write a value the check accepts, such as `8Gi` and `2`, or rename the key. No other project needs
+  a change.
+- Hashes: no hash moves for a node that writes neither. A dbt node that already writes one of them
+  moves its `contract_hash` and its `source_sha256` once. No `content_hash` moves.
+
+### Added
+
+- The `continuo` properties `memory` and `cpu`, optional on the root of a dbt and of a Python
+  contract. `memory` is a whole number of `Mi` or `Gi` from `64Mi` to 1Ti. `cpu` is a number of cores
+  with at most three decimals, or thousandths of a core such as `500m`, from `50m` to 64 cores. Any
+  other value is a `value` issue.
+- `dbt.generate` writes them from `config.meta.memory` and `config.meta.cpu`, and `dbt.RunFacts` has
+  the fields `memory` and `cpu`, each as written or `None`.
+- `job_size.memory_bytes` and `job_size.cpu_millicores` read a value as bytes and as thousandths of a
+  core, and raise `errors.JobSizeError` on any other value. The contract check calls them.
+- `fingerprints.yaml` classifies both as contract input only: they are outside `content_hash`. The
+  dbt contract vector gains one case, `asks_for_a_job_size`.
+
 ## [0.5.0] - 2026-11-25
 
 **TL;DR**

@@ -125,6 +125,16 @@ models:
             classification: personal
         tags: [pii]
 
+  - name: sized_by_folder
+    description: A model that asks for the memory its folder sets.
+
+  - name: sized_itself
+    description: A model that asks for its own memory and CPU.
+    config:
+      meta:
+        memory: 512Mi
+        cpu: 2
+
   - name: default_access
     config:
       access: protected

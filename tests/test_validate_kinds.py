@@ -215,6 +215,65 @@ def test_a_timeout_between_one_minute_and_a_week_is_accepted(value):
     assert _check(doc) == []
 
 
+@pytest.mark.parametrize(
+    ("name", "value"),
+    [
+        ("memory", "64Mi"),
+        ("memory", "8Gi"),
+        ("memory", "1024Gi"),
+        ("cpu", "50m"),
+        ("cpu", 0.5),
+        ("cpu", 2),
+        ("cpu", "2"),
+        ("cpu", 64),
+    ],
+)
+def test_a_memory_and_a_cpu_a_job_can_ask_for_are_accepted(name, value):
+    doc = _kpis()
+    _set(doc, name, value)
+    assert _check(doc) == []
+
+
+@pytest.mark.parametrize(
+    ("name", "value", "message"),
+    [
+        (
+            "memory",
+            "8GB",
+            "`memory` is '8GB', it must be a whole number of Mi or Gi from 64Mi to 1Ti (1024Gi), "
+            "such as 8Gi",
+        ),
+        (
+            "memory",
+            None,
+            "`memory` is None, it must be a whole number of Mi or Gi from 64Mi to 1Ti (1024Gi), "
+            "such as 8Gi",
+        ),
+        (
+            "cpu",
+            65,
+            "`cpu` is 65, it must be a number of cores with at most three decimals, or thousandths "
+            "of a core such as 500m, from 50m to 64 cores",
+        ),
+        (
+            "cpu",
+            True,
+            "`cpu` is True, it must be a number of cores with at most three decimals, or "
+            "thousandths of a core such as 500m, from 50m to 64 cores",
+        ),
+    ],
+)
+def test_any_other_memory_or_cpu_is_a_value_issue(name, value, message):
+    doc = _kpis()
+    _set(doc, name, value)
+    issue = _only(_check(doc))
+    assert (issue.path, issue.reason, issue.message) == (
+        _at(doc, name),
+        "value",
+        message,
+    )
+
+
 @pytest.mark.parametrize("value", ["ignore", "Raise", "", 1, True])
 def test_an_extra_columns_policy_outside_raise_and_warn_is_refused(value):
     doc = _kpis()

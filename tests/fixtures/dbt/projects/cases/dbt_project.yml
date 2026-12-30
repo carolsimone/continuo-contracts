@@ -24,6 +24,11 @@ models:
     +materialized: table
     tagged:
       +tags: [project_tag]
+    # Every model of the folder asks for this memory, unless its own meta asks for another.
+    sized:
+      +tags: [project_tag]
+      +meta:
+        memory: 8Gi
 
 seeds:
   cases:

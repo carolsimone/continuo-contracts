@@ -72,6 +72,7 @@ CONTRACT_CASES: Final[tuple[tuple[str, str, str, tuple[str, ...]], ...]] = (
     ("snapshot", "cases", "snapshot.cases.orders_snapshot", ()),
     ("enforced_contract", "cases", "model.cases.enforced", ()),
     ("governed", "cases", "model.cases.governed", ()),
+    ("asks_for_a_job_size", "cases", "model.cases.sized_itself", ()),
     (
         "sql_reads",
         "cases",

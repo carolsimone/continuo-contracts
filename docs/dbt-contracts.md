@@ -19,6 +19,8 @@ models:
         owner: team-orders              # no owner, no contract
         criticality: CORE               # default SECONDARY
         timeout_minutes: 90             # timeoutMinutes
+        memory: 8Gi                     # memory of the node's Jobs, request and limit
+        cpu: 2                          # CPU the node's Jobs request
         continuo:
           readers: [finance]            # roles with access: read
           reads: [raw.payments]         # tables it reads; the release adds those its SQL names
@@ -72,6 +74,8 @@ shape the generator cannot read raises an error, `DbtNodeError`, that names the 
 | property `schedule` | the first tag, else `seed` for a seed, else none: the node runs by hand |
 | property `criticality` | `config.meta.criticality`, else `SECONDARY` |
 | property `timeoutMinutes` | `config.meta.timeout_minutes` |
+| property `memory` | `config.meta.memory`, as written ([values](validation.md#memory-and-cpu)) |
+| property `cpu` | `config.meta.cpu`, as written ([values](validation.md#memory-and-cpu)) |
 | property `filePath` | `original_file_path` |
 | property `materialization` | `{materialized, uniqueKey, incrementalStrategy, onSchemaChange}` |
 | property `contractEnforced` | `true` when `config.contract.enforced` is `true`; [validation](validation.md#dbt-contract-rules) refuses it on a snapshot |

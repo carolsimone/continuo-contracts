@@ -557,11 +557,11 @@ def test_every_valid_kept_node_of_cases_has_the_hash_of_its_stored_form():
         expected[generated.document["id"]] = contract_hash(
             normalise_dbt(generated.document, reads=[])
         )
-    assert len(expected) == 18
+    assert len(expected) == 20
     assert {k: v for k, v in expected.items() if k not in INVALID} == (
         report.contracts
     )
-    assert len(report.contracts) == 15
+    assert len(report.contracts) == 17
 
 
 def test_the_hash_is_the_one_of_the_stored_form_with_no_compiled_reads():

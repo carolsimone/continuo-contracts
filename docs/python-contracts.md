@@ -56,6 +56,8 @@ continuo reads its settings from the root `customProperties` items `{vendor: con
 | `kind` | `python-node` (default), `python-csv` or `python-api` | optional |
 | `project` | the [declared project](glossary.md#declared-project) | optional |
 | `timeoutMinutes` | an integer from 1 to 10080 (`90.0` is refused) | optional |
+| `memory` | the memory of the node's Jobs, such as `8Gi` ([values](validation.md#memory-and-cpu)) | optional |
+| `cpu` | the CPU the node's Jobs request, such as `2` or `500m` ([values](validation.md#memory-and-cpu)) | optional |
 | `modeType` | `replace` (default), `append` or `upsert` | optional |
 | `extraColumns` | `raise` (default) or `warn` | optional |
 | `config` | a mapping of settings for the script | optional |

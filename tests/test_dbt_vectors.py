@@ -43,6 +43,7 @@ RULES = {
     "snapshot": "snapshot.cases.orders_snapshot",
     "enforced_contract": "model.cases.enforced",
     "governed": "model.cases.governed",
+    "asks_for_a_job_size": "model.cases.sized_itself",
     "sql_reads": "model.cases.governed",
 }
 # The case of each node whose generated contract is not valid, with the manifest key of its node.
@@ -72,7 +73,7 @@ EDITED = {
 }
 
 # The SHA-256 of the file. Only a version that ships with a re-baseline may move it.
-DBT_CONTRACTS = "eaf79d62c891aeb58d997599c27699697b88400516b565bac6d4ebd8d8414669"
+DBT_CONTRACTS = "293bce4161823cfcb4e6e9ad9c90affba69b761f6b21bb9d1854bf725f33dced"
 
 # The SHA-256 of each vector file that 0.2.0 added. Only a version that ships with a re-baseline
 # may move one, as 0.5.0 moved `contracts.json`.
@@ -305,6 +306,13 @@ def test_the_snapshot_writes_its_unique_key_in_both_properties():
 
 def test_the_enforced_contract_says_so():
     assert _root(_case("enforced_contract")["stored"])["contractEnforced"] is True
+
+
+def test_a_model_that_asks_for_a_job_size_stores_it_as_written():
+    root = continuo_values(
+        _case("asks_for_a_job_size")["stored"]["customProperties"]
+    )
+    assert (root["memory"], root["cpu"]) == ("512Mi", 2)
 
 
 def test_the_governed_model_carries_its_governance():

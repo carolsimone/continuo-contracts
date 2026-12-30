@@ -44,7 +44,8 @@ from continuo_contracts.contract import (
     _length,
 )
 from continuo_contracts.dbt import RESOURCE_TYPES
-from continuo_contracts.errors import ProjectionError
+from continuo_contracts.errors import JobSizeError, ProjectionError
+from continuo_contracts.job_size import cpu_millicores, memory_bytes
 from continuo_contracts.python import (
     EXTRA_COLUMNS_POLICIES,
     KIND_ALIASES,
@@ -865,6 +866,20 @@ def _check_timeout(value: object) -> Iterator[str]:
         )
 
 
+def _check_memory(value: object) -> Iterator[str]:
+    try:
+        memory_bytes(value)
+    except JobSizeError as error:
+        yield f"`memory` is {_shown(value)}, it {error}"
+
+
+def _check_cpu(value: object) -> Iterator[str]:
+    try:
+        cpu_millicores(value)
+    except JobSizeError as error:
+        yield f"`cpu` is {_shown(value)}, it {error}"
+
+
 def _check_extra_columns(value: object) -> Iterator[str]:
     if value not in EXTRA_COLUMNS_POLICIES:
         yield (
@@ -1124,6 +1139,8 @@ _VALUE_CHECKS: Final[dict[str, Callable[[object], Iterator[str]]]] = {
     "schedule": _check_schedule,
     "criticality": _check_criticality,
     "timeoutMinutes": _check_timeout,
+    "memory": _check_memory,
+    "cpu": _check_cpu,
     "script": _check_script,
     "readQueries": _check_read_queries,
     "csvSource": _check_csv_source,
@@ -1518,7 +1535,7 @@ _DBT_VALUE_CHECKS: Final[dict[str, Callable[[object], Iterator[str]]]] = {
     "filePath": _check_file_path,
     **{
         name: _VALUE_CHECKS[name]
-        for name in ("schedule", "criticality", "timeoutMinutes")
+        for name in ("schedule", "criticality", "timeoutMinutes", "memory", "cpu")
     },
 }
 
@@ -1719,8 +1736,9 @@ def dbt_rule_issues(doc: Mapping[str, Any]) -> list[Issue]:
     `filePath` are strings with text, `kind` is `dbt-model`, `dbt-seed` or `dbt-snapshot`,
     `materialization` is a mapping whose `materialized` is a string with text, `criticality` is
     `REGULATORY`, `CORE` or `SECONDARY`, `schedule` is a name with no whitespace at most 50
-    characters long, and `timeoutMinutes` is an integer from 1 to 10080, each a `value` issue at
-    the `value` of the property (at `value.materialized` for the `materialized` of the mapping).
+    characters long, `timeoutMinutes` is an integer from 1 to 10080, and `memory` and `cpu` are
+    what `job_size.memory_bytes` and `job_size.cpu_millicores` read, each a `value` issue at the
+    `value` of the property (at `value.materialized` for the `materialized` of the mapping).
     A dormant node writes no `schedule`. A `dbt-snapshot` node that writes `contractEnforced: true`
     is a `kind_rule` issue at the item of the property, because dbt does not support contracts on
     snapshots. The ontology bindings are checked as in `rule_issues`.

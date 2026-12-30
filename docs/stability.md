@@ -36,9 +36,14 @@ hash once:
 continuo adopts it with a clean break instead of a re-baseline: its install starts empty and every
 project is released again, so there is no stored hash to recompute. No `content_hash` and no `source_sha256` moves.
 
+0.6.0 moves no hash for a contract that asks for no memory and no CPU: every case of the vector files
+of 0.5.0 is the same. One case moves a hash once: a dbt node that already writes `memory` or `cpu`
+under `meta`, which 0.5.0 ignored. Its contract holds the value now and its `source_sha256` reads it,
+so both hashes of that node move once. Its `content_hash` does not.
+
 ## Contracts
 
-The contract check only widens, with three exceptions below. A newer version accepts every contract an
+The contract check only widens, with four exceptions below. A newer version accepts every contract an
 older one accepted, and gives it the same [stored form](glossary.md#stored-form) and the same
 `contract_hash`. The vocabulary of a contract, its kinds, custom properties and values, grows, and a
 rule that would refuse a contract an earlier version accepted is not added. An upgrade needs no edit
@@ -66,6 +71,13 @@ The third exception is the name of a contract's project. 0.5.0 calls the `contin
 its projects under `principals.projects`, which was `principals.services`, and one that writes
 `services` does not load. The commands take `--project`, which was `--service`, and the JSON of
 `dbt check` names it `project`.
+
+The fourth exception is the memory and the CPU of a dbt node. 0.6.0 reads `memory` and `cpu` under a
+dbt node's `meta`, which 0.5.0 ignored, and refuses a value outside the [accepted
+ones](validation.md#memory-and-cpu) as a `value` issue. So a dbt project that already writes one of
+these keys for another tool, such as `memory: high`, fails the [lite
+check](glossary.md#lite-check). Correct or rename the key. A Python contract that writes `memory` or
+`cpu`, which 0.5.0 refused as `unknown_property`, is accepted.
 
 Other output can change. 0.3.1, a patch, changed `dbt.generate`'s output for two inputs and made
 the [lite check](glossary.md#lite-check) reject more: read a version's CHANGELOG section before you

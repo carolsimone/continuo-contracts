@@ -725,6 +725,8 @@ def test_each_property_a_python_contract_does_not_carry_is_refused(name):
         "schedule",
         "criticality",
         "timeoutMinutes",
+        "memory",
+        "cpu",
         "script",
         "readQueries",
         "csvSource",

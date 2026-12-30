@@ -2451,6 +2451,197 @@
   "tests": []
  },
  {
+  "contract_hash": "sha256:7c7b3adf517e5af6795d7d59dc963a05dda562ffe3cea7d437d335e3cc7212f6",
+  "flags": [],
+  "generated": {
+   "apiVersion": "v3.2.0",
+   "customProperties": [
+    {
+     "property": "project",
+     "value": "cases",
+     "vendor": "continuo"
+    },
+    {
+     "property": "kind",
+     "value": "dbt-model",
+     "vendor": "continuo"
+    },
+    {
+     "property": "schedule",
+     "value": "project_tag",
+     "vendor": "continuo"
+    },
+    {
+     "property": "criticality",
+     "value": "CORE",
+     "vendor": "continuo"
+    },
+    {
+     "property": "memory",
+     "value": "512Mi",
+     "vendor": "continuo"
+    },
+    {
+     "property": "cpu",
+     "value": 2,
+     "vendor": "continuo"
+    },
+    {
+     "property": "filePath",
+     "value": "models/sized/sized_itself.sql",
+     "vendor": "continuo"
+    },
+    {
+     "property": "materialization",
+     "value": {
+      "materialized": "table"
+     },
+     "vendor": "continuo"
+    }
+   ],
+   "description": {
+    "purpose": "A model that asks for its own memory and CPU."
+   },
+   "id": "analytics.sized_itself",
+   "kind": "DataContract",
+   "name": "sized_itself",
+   "schema": [
+    {
+     "description": "A model that asks for its own memory and CPU.",
+     "name": "sized_itself",
+     "physicalName": "sized_itself",
+     "physicalType": "table"
+    }
+   ],
+   "status": "active",
+   "tags": [
+    "project_tag"
+   ],
+   "team": {
+    "name": "cases"
+   },
+   "version": "0"
+  },
+  "manifest": {
+   "nodes": {},
+   "sources": {}
+  },
+  "name": "asks_for_a_job_size",
+  "node": {
+   "alias": "sized_itself",
+   "columns": {},
+   "config": {
+    "access": "protected",
+    "column_types": {},
+    "contract": {
+     "enforced": false
+    },
+    "freshness": null,
+    "grants": {},
+    "group": null,
+    "incremental_strategy": null,
+    "materialized": "table",
+    "meta": {
+     "cpu": 2,
+     "criticality": "CORE",
+     "memory": "512Mi",
+     "owner": "cases"
+    },
+    "on_schema_change": "ignore",
+    "unique_key": null
+   },
+   "deprecation_date": null,
+   "description": "A model that asks for its own memory and CPU.",
+   "fqn": [
+    "cases",
+    "sized",
+    "sized_itself"
+   ],
+   "name": "sized_itself",
+   "original_file_path": "models/sized/sized_itself.sql",
+   "primary_key": [],
+   "resource_type": "model",
+   "schema": "analytics",
+   "tags": [
+    "project_tag"
+   ],
+   "unique_id": "model.cases.sized_itself",
+   "version": null
+  },
+  "reads": [],
+  "source_sha256": "02ea5b1ec56757d8c3f377067a8caf9473ea06568a02c44a5ef3a729560e4ace",
+  "stored": {
+   "apiVersion": "v3.2.0",
+   "customProperties": [
+    {
+     "property": "cpu",
+     "value": 2,
+     "vendor": "continuo"
+    },
+    {
+     "property": "criticality",
+     "value": "CORE",
+     "vendor": "continuo"
+    },
+    {
+     "property": "filePath",
+     "value": "models/sized/sized_itself.sql",
+     "vendor": "continuo"
+    },
+    {
+     "property": "kind",
+     "value": "dbt-model",
+     "vendor": "continuo"
+    },
+    {
+     "property": "materialization",
+     "value": {
+      "materialized": "table"
+     },
+     "vendor": "continuo"
+    },
+    {
+     "property": "memory",
+     "value": "512Mi",
+     "vendor": "continuo"
+    },
+    {
+     "property": "project",
+     "value": "cases",
+     "vendor": "continuo"
+    },
+    {
+     "property": "schedule",
+     "value": "project_tag",
+     "vendor": "continuo"
+    }
+   ],
+   "description": {
+    "purpose": "A model that asks for its own memory and CPU."
+   },
+   "id": "analytics.sized_itself",
+   "kind": "DataContract",
+   "name": "sized_itself",
+   "schema": [
+    {
+     "description": "A model that asks for its own memory and CPU.",
+     "name": "sized_itself",
+     "physicalName": "sized_itself",
+     "physicalType": "table"
+    }
+   ],
+   "status": "active",
+   "tags": [
+    "project_tag"
+   ],
+   "team": {
+    "name": "cases"
+   },
+   "version": "0"
+  },
+  "tests": []
+ },
+ {
   "contract_hash": "sha256:798ddfc8f58ff11fc06ebd260bf89976bca792d24c13489bafc0747dc529cc7e",
   "flags": [],
   "generated": {

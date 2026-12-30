@@ -130,7 +130,13 @@ _CONFIG_FIELDS: Final = (
     "quote_columns",
     "column_types",
 )
-_META_FIELDS: Final = ("owner", "criticality", "timeout_minutes")
+_META_FIELDS: Final = (
+    "owner",
+    "criticality",
+    "timeout_minutes",
+    "memory",
+    "cpu",
+)
 _CONTINUO_META_FIELDS: Final = (
     "readers",
     "reads",
@@ -673,6 +679,8 @@ def _root_properties(
         if _is_empty(criticality)
         else criticality,
         "timeoutMinutes": meta.get("timeout_minutes"),
+        "memory": meta.get("memory"),
+        "cpu": meta.get("cpu"),
         "filePath": _text(node, "original_file_path"),
         "materialization": _materialization(materialized, config),
         "contractEnforced": True if contract.get("enforced") is True else None,
@@ -1641,11 +1649,13 @@ class RunFacts:
 
     `unique_id` is the contract's `id`, `schema` the part of that id before its first dot (a
     schema name has no dot, so it is the id without `.<table>`, in lower case), `table` the
-    schema object's `name` and `physical_name` its `physicalName` (else the table). `project`, `kind`, `schedule`, `criticality`, `timeout_minutes` and `file_path` are
-    the root `continuo` properties `project`, `kind`, `schedule` (`""` for a dormant node, which
-    has none), `criticality` (`DEFAULT_CRITICALITY` when absent), `timeoutMinutes` (`None` when
-    absent) and `filePath`. `owner` is `team.name`, and `materialized` the `materialized` of the
-    `materialization` property.
+    schema object's `name` and `physical_name` its `physicalName` (else the table). `project`,
+    `kind`, `schedule`, `criticality`, `timeout_minutes`, `memory`, `cpu` and `file_path` are the
+    root `continuo` properties `project`, `kind`, `schedule` (`""` for a dormant node, which has
+    none), `criticality` (`DEFAULT_CRITICALITY` when absent), `timeoutMinutes`, `memory` and `cpu`
+    (each `None` when absent) and `filePath`. `memory` and `cpu` are as the contract writes them:
+    `job_size.memory_bytes` and `job_size.cpu_millicores` read them. `owner` is `team.name`, and
+    `materialized` the `materialized` of the `materialization` property.
     """
 
     unique_id: str
@@ -1657,6 +1667,8 @@ class RunFacts:
     schedule: str
     criticality: str
     timeout_minutes: int | None
+    memory: str | None
+    cpu: int | float | str | None
     file_path: str
     owner: str
     materialized: str
@@ -1683,6 +1695,8 @@ def run_facts(document: Mapping[str, Any]) -> RunFacts:
         schedule=values.get("schedule", ""),
         criticality=values.get("criticality", DEFAULT_CRITICALITY),
         timeout_minutes=values.get("timeoutMinutes"),
+        memory=values.get("memory"),
+        cpu=values.get("cpu"),
         file_path=values["filePath"],
         owner=document["team"]["name"],
         materialized=values["materialization"]["materialized"],

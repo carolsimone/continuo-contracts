@@ -49,7 +49,7 @@ A module imports only from the rows below it, and the modules of one row import 
 | `validate`, `ontology` | The ODCS schema check and continuo's rules, the ontology file and the ontology part of a contract |
 | `contract` | The stored form and `contract_hash` |
 | `python`, `yaml_strict`, `dbt` | Python node and projection, contract file reader, dbt nodes |
-| `canonical`, `hashing`, `schema`, `fingerprints` | Canonical JSON, folds, ODCS schema, input map |
+| `canonical`, `hashing`, `schema`, `fingerprints`, `job_size` | Canonical JSON, folds, ODCS schema, input map, the memory and CPU a contract asks for |
 | `errors`, `vocabulary` | The errors, the `continuo` custom properties and where each may sit, and the rule for the name of a thing |
 
 Each library is confined to the modules that need it: jsonschema to `validate`, PyYAML to

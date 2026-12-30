@@ -333,6 +333,8 @@ def _expected_facts(node):
         schedule=dbt.schedule(node),
         criticality=criticality,
         timeout_minutes=meta.get("timeout_minutes"),
+        memory=meta.get("memory"),
+        cpu=meta.get("cpu"),
         file_path=node["original_file_path"],
         owner=meta["owner"],
         materialized=config["materialized"],
@@ -356,8 +358,24 @@ def test_the_run_facts_of_the_goldens_cover_every_kind_of_value():
     assert {f.kind for f in facts} == {"dbt-model", "dbt-seed", "dbt-snapshot"}
     assert "" in {f.schedule for f in facts}
     assert {None, 90} <= {f.timeout_minutes for f in facts}
+    assert {None, "8Gi"} <= {f.memory for f in facts}
+    assert {None, 2} <= {f.cpu for f in facts}
     assert {"CORE", "high"} <= {f.criticality for f in facts}
     assert any(f.physical_name != f.table for f in facts)
+
+
+@pytest.mark.parametrize(
+    ("contract_id", "memory", "cpu"),
+    [
+        ("analytics.sized_by_folder", "8Gi", None),
+        ("analytics.sized_itself", "512Mi", 2),
+    ],
+)
+def test_a_model_asks_for_the_memory_of_its_folder_or_for_its_own(
+    contract_id, memory, cpu
+):
+    facts = dbt.run_facts(_golden("cases", contract_id)["stored"])
+    assert (facts.memory, facts.cpu) == (memory, cpu)
 
 
 def test_the_run_facts_of_a_versioned_model():
@@ -372,6 +390,8 @@ def test_the_run_facts_of_a_versioned_model():
         schedule="project_tag",
         criticality="CORE",
         timeout_minutes=None,
+        memory=None,
+        cpu=None,
         file_path="models/tagged/customer_v2.sql",
         owner="cases",
         materialized="table",

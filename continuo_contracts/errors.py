@@ -42,6 +42,15 @@ class ProjectionError(ContractsError):
     """
 
 
+class JobSizeError(ContractsError):
+    """A `memory` or a `cpu` that no Job can ask for.
+
+    The message says what the value must be and not what it is, as in ``must be a whole number of
+    Mi or Gi from 64Mi to 1Ti (1024Gi), such as 8Gi``, for the caller to write after the name of
+    the value.
+    """
+
+
 class DbtNodeError(ContractsError):
     """A field of a dbt manifest node in a shape that this package refuses.
 
