@@ -171,6 +171,8 @@ def test_every_python_hash_input_is_classified(family):
             "contract",
             (),
         ),
+        ("python-node", "odcs.custom.memory", "job_size", "contract", ()),
+        ("python-node", "odcs.custom.cpu", "job_size", "contract", ()),
         ("python-node", "odcs.team.name", "team_schedule", "contract", ()),
         ("python-node", "odcs.schema.custom.reads", "reads", "contract", ()),
         (
@@ -725,6 +727,8 @@ def _full_dbt_stored(case_name):
         "owner": "cases",
         "criticality": "CORE",
         "timeout_minutes": 30,
+        "memory": "8Gi",
+        "cpu": 2,
         "continuo": {
             "readers": ["reader"],
             "reads": ["raw.orders"],
@@ -1322,9 +1326,9 @@ ENTRY_COUNTS = {
     "dbt-seed": 29,
     "dbt-snapshot": 30,
     "dbt-test": 18,
-    "python-node": 41,
-    "python-csv": 34,
-    "python-api": 35,
+    "python-node": 42,
+    "python-csv": 35,
+    "python-api": 36,
 }
 
 

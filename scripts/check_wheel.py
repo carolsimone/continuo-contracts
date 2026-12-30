@@ -45,6 +45,7 @@ REQUIRED_MEMBERS: tuple[str, ...] = tuple(
         "fingerprints.py",
         "fingerprints.yaml",
         "hashing.py",
+        "job_size.py",
         "lite.py",
         "odcs-json-schema-v3.2.0.json",
         "ontology.py",

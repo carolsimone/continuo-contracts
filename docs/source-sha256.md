@@ -27,7 +27,7 @@ selects every entry (a mapping as `[key, value]` pairs in its order, a list as a
 node:    resource_type name version schema alias fqn original_file_path description tags
          deprecation_date primary_key  columns.*.{name description data_type tags
          meta.continuo.{classification property local agg from period where}}
-         config.meta.{owner criticality timeout_minutes}
+         config.meta.{owner criticality timeout_minutes memory cpu}
          config.meta.continuo.{readers reads entity grain fixed filter
          tests.*.{name enabled granularity params}}
          config.{materialized unique_key incremental_strategy on_schema_change contract.enforced

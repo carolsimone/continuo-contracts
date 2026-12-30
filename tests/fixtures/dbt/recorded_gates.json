@@ -16,6 +16,8 @@
       "model.cases.long_tag": null,
       "model.cases.no_owner": "no_owner",
       "model.cases.singular_target": null,
+      "model.cases.sized_by_folder": null,
+      "model.cases.sized_itself": null,
       "model.cases.stub": "local_stub",
       "model.cases_pkg.pkg_tagged": null,
       "model.cases_pkg.pkg_untagged": "installed_package",

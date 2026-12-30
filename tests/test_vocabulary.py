@@ -17,6 +17,8 @@ ROOT_AUTHORED = [
     "schedule",
     "criticality",
     "timeoutMinutes",
+    "memory",
+    "cpu",
     "script",
     "readQueries",
     "csvSource",
@@ -45,6 +47,8 @@ DBT_ROOT_WRITTEN = [
     "schedule",
     "criticality",
     "timeoutMinutes",
+    "memory",
+    "cpu",
     "filePath",
     "materialization",
     "contractEnforced",
@@ -159,7 +163,7 @@ def test_the_bindings_an_author_may_write_sit_on_the_schema_object_and_on_a_colu
 
 
 def test_the_dbt_root_properties():
-    assert len(DBT_ROOT_WRITTEN) == 14
+    assert len(DBT_ROOT_WRITTEN) == 16
     assert _named_dbt("root", "written") == set(DBT_ROOT_WRITTEN)
 
 

@@ -139,12 +139,13 @@ families:
       why: "`tags`, and the first as `schedule`; outside `hashed_config`. A tag set in the SQL file's `config()` line moves the source part anyway"
       inputs: ["config.tags", "odcs.tags", "odcs.custom.schedule"]
     - id: "meta_run_facts"
-      field: "`meta.owner`, `meta.criticality`, `meta.timeout_minutes`"
+      field: "`meta.owner`, `meta.criticality`, `meta.timeout_minutes`, `meta.memory`, `meta.cpu`"
       source: "`config.meta`"
       fingerprint: "contract"
       when: {condition: "sql_reads", fingerprint: "both", parts: ["compiled"]}
-      why: "contract: `team.name`, `criticality`, `timeoutMinutes`; `meta` is outside `hashed_config`. Content: the compiled part, while SQL reads the value"
-      inputs: ["odcs.team.name", "odcs.custom.criticality", "odcs.custom.timeoutMinutes"]
+      why: "contract: `team.name`, `criticality`, `timeoutMinutes`, `memory`, `cpu`; `meta` is outside `hashed_config`. Content: the compiled part, while SQL reads the value"
+      inputs: ["odcs.team.name", "odcs.custom.criticality", "odcs.custom.timeoutMinutes",
+               "odcs.custom.memory", "odcs.custom.cpu"]
     - id: "meta_continuo"
       field: "`meta.continuo.readers`, `.reads`, `.tests`, `.classification`"
       source: "`config.meta`, column `meta`"
@@ -423,12 +424,12 @@ families:
       why: "`tags`, and the first as `schedule`, which is `seed` when there is none"
       inputs: ["config.tags", "odcs.tags", "odcs.custom.schedule"]
     - id: "meta_contract"
-      field: "`meta.owner`, `meta.criticality`, `meta.timeout_minutes`; `meta.continuo` keys and bindings"
+      field: "`meta.owner`, `meta.criticality`, `meta.timeout_minutes`, `meta.memory`, `meta.cpu`; `meta.continuo` keys and bindings"
       source: "`config.meta`, column `meta`"
       fingerprint: "contract"
       why: "as for a model, except that a seed has no SQL to read a `meta` value, so none of them reaches `content_hash`"
       inputs: ["odcs.team.name", "odcs.custom.criticality", "odcs.custom.timeoutMinutes",
-               "odcs.schema.properties.classification"]
+               "odcs.custom.memory", "odcs.custom.cpu", "odcs.schema.properties.classification"]
     - id: "ontology_bindings"
       field: "The ontology bindings: `entity`, `grain`, `fixed` and `filter` on the schema object; `property`, `local` and `aggregate` on a column"
       source: "`config.meta`, column `meta`"
@@ -633,14 +634,14 @@ families:
       why: "dropped"
       inputs: []
     - id: "tags_meta"
-      field: "`tags`, `meta.owner`, `meta.criticality`, `meta.timeout_minutes`, `meta.continuo` keys and bindings"
+      field: "`tags`, `meta.owner`, `meta.criticality`, `meta.timeout_minutes`, `meta.memory`, `meta.cpu`, `meta.continuo` keys and bindings"
       source: "the node, `config.meta`, column `meta`"
       fingerprint: "contract"
       when: {condition: "sql_reads", fingerprint: "both", parts: ["compiled"]}
       why: "as for a model"
       inputs: ["config.tags", "odcs.tags", "odcs.custom.schedule", "odcs.team.name",
                "odcs.custom.criticality", "odcs.custom.timeoutMinutes",
-               "odcs.schema.properties.classification"]
+               "odcs.custom.memory", "odcs.custom.cpu", "odcs.schema.properties.classification"]
     - id: "ontology_bindings"
       field: "The ontology bindings: `entity`, `grain`, `fixed` and `filter` on the schema object; `property`, `local` and `aggregate` on a column"
       source: "`config.meta`, column `meta`"
@@ -1039,6 +1040,12 @@ families:
       fingerprint: "contract"
       why: "not code, so outside `content_hash`"
       inputs: ["odcs.custom.timeoutMinutes"]
+    - id: "job_size"
+      field: "`memory`, `cpu`"
+      source: "authored"
+      fingerprint: "contract"
+      why: "not code, so outside `content_hash`"
+      inputs: ["odcs.custom.memory", "odcs.custom.cpu"]
     - id: "project"
       field: "`project`"
       source: "the release, or authored and equal"
@@ -1279,6 +1286,12 @@ families:
       fingerprint: "contract"
       why: "as for a `python-node`"
       inputs: ["odcs.custom.timeoutMinutes"]
+    - id: "job_size"
+      field: "`memory`, `cpu`"
+      source: "authored"
+      fingerprint: "contract"
+      why: "as for a `python-node`"
+      inputs: ["odcs.custom.memory", "odcs.custom.cpu"]
     - id: "project"
       field: "`project`"
       source: "the release, or authored and equal"
@@ -1524,6 +1537,12 @@ families:
       fingerprint: "contract"
       why: "as for a `python-node`"
       inputs: ["odcs.custom.timeoutMinutes"]
+    - id: "job_size"
+      field: "`memory`, `cpu`"
+      source: "authored"
+      fingerprint: "contract"
+      why: "as for a `python-node`"
+      inputs: ["odcs.custom.memory", "odcs.custom.cpu"]
     - id: "project"
       field: "`project`"
       source: "the release, or authored and equal"

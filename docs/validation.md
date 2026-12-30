@@ -127,12 +127,30 @@ A dbt contract writes `project`, `kind`, `filePath` and `materialization`, else 
 - `materialization`: a mapping whose `materialized` is text (its issue is at `value.materialized`).
 - `criticality`: `REGULATORY`, `CORE` or `SECONDARY`. `schedule`: a name, no whitespace, 50 at most.
 - `timeoutMinutes`: an integer from 1 to 10080, not a boolean or a float.
+- `memory` and `cpu`: the [values](#memory-and-cpu) below.
 
 A `dbt-snapshot` node does not take `contractEnforced: true`, because dbt does not support
 contracts on snapshots: that is a `kind_rule` issue at the item of the property, whose message says
 to remove `contract.enforced` from the snapshot. `dbt.generate` still writes the property for such a
 snapshot, and `validate_dbt_contract` refuses it. `contractEnforced` is accepted on a model and on a
 seed, and a snapshot that does not enforce a contract is valid.
+
+## Memory and CPU
+
+The `continuo` properties `memory` and `cpu` say what the Jobs of the node ask the cluster for. Each
+is optional, on a dbt node and on a Python node, and any other value than these is a `value` issue at
+the property's `value`:
+
+| Property | Accepted | Refused |
+|---|---|---|
+| `memory` | a string of a whole number and `Mi` or `Gi`, from `64Mi` to 1Ti: `512Mi`, `8Gi`, `1024Gi` | `8GB`, `1.5Gi`, `1Ti`, `8` |
+| `cpu` | a number of cores with at most three decimals, or a string of it: `2`, `0.5`, `"0.125"` | `0.0625`, `65`, `true` |
+| `cpu` | a string of thousandths of a core: `50m` to `64000m` | `49m`, `0.5m` |
+
+A `cpu` is at least `50m` and at most 64 cores, however it is written. The stored form keeps the
+value as the author wrote it, so `cpu: 2` and `cpu: 2000m` ask for the same and give two contract
+hashes. `job_size.memory_bytes` and `job_size.cpu_millicores` read a value as a number of bytes and
+of thousandths of a core. The check calls them, so a value it accepts is one they read.
 
 ## Binding values
 

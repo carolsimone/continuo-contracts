@@ -57,7 +57,7 @@ _ROWS: Final = (
         "root",
         "authored",
         "written",
-        "project kind schedule criticality timeoutMinutes",
+        "project kind schedule criticality timeoutMinutes memory cpu",
     ),
     *_rows(
         "root",

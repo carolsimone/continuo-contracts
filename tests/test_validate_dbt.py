@@ -192,6 +192,37 @@ def test_any_other_timeout_is_a_value_issue(value):
     assert "from 1 to 10080" in issue.message
 
 
+@pytest.mark.parametrize(
+    ("name", "value"),
+    [("memory", "2Gi"), ("cpu", "500m"), ("cpu", 1.5), ("cpu", 2)],
+)
+def test_a_memory_and_a_cpu_a_job_can_ask_for_are_accepted(name, value):
+    doc = _doc("analytics.sized_itself")
+    _set(doc, name, value)
+    assert validate_dbt_contract(doc) == []
+
+
+@pytest.mark.parametrize(
+    ("name", "value", "rule"),
+    [
+        ("memory", 8, "a whole number of Mi or Gi from 64Mi to 1Ti"),
+        ("memory", "2Ti", "a whole number of Mi or Gi from 64Mi to 1Ti"),
+        ("cpu", "two", "a number of cores with at most three decimals"),
+        ("cpu", [2], "a number of cores with at most three decimals"),
+    ],
+)
+def test_any_other_memory_or_cpu_is_a_value_issue(name, value, rule):
+    doc = _doc("analytics.sized_itself")
+    _set(doc, name, value)
+    issue = _only(validate_dbt_contract(doc))
+    assert (issue.path, issue.reason) == (
+        f"customProperties[{_index(doc, name)}].value",
+        "value",
+    )
+    assert issue.message.startswith(f"`{name}` is ")
+    assert rule in issue.message
+
+
 @pytest.mark.parametrize("name", ["project", "filePath"])
 @pytest.mark.parametrize("value", ["", "   ", 7, None, ["a"], {"a": 1}])
 def test_a_project_or_a_file_path_that_is_not_text_is_a_value_issue(name, value):
