@@ -5,6 +5,8 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-30
+
 **TL;DR**
 
 - New: a node can ask for the memory and the CPU of its Jobs. A dbt node writes `memory` and `cpu`
